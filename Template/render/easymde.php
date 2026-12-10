@@ -9,29 +9,32 @@
 <title>EasyMDE</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="stylesheet" href="../../../../assets/css/vendor.min.css">
-<link rel="stylesheet" href="../../vendor/Ionaru/easy-markdown-editor/easymde.min.css">
-<link rel="stylesheet" href="../../vendor/Ionaru/easy-markdown-editor/stylesheet.min.css">
-<link rel="stylesheet" href="../../Assets/easymde/theme.<?= $_GET['renderTheme'] ?>.css">
-<link rel="stylesheet" href="../../Assets/easymde/container.css">
+<link rel="stylesheet" href="/assets/css/vendor.min.css">
+<link rel="stylesheet" href="/plugins/WysiwygMDEditor/vendor/Ionaru/easy-markdown-editor/easymde.min.css">
+<link rel="stylesheet" href="/plugins/WysiwygMDEditor/vendor/Ionaru/easy-markdown-editor/stylesheet.min.css">
+<link rel="stylesheet" href="/plugins/WysiwygMDEditor/Assets/easymde/theme.<?= $this->getEasyMDERenderTheme() ?>.css">
+<link rel="stylesheet" href="/plugins/WysiwygMDEditor/Assets/easymde/container.css">
 
 <?php
 
-if ($_GET['useEmojiFont'] == 1) {
+if ($this->getEasyMDEUseEmojiFont() == 1) {
     // Emoji Font
-    print '<link rel="stylesheet" href="../../Assets/symbols/emojis.css">';
+    print '<link rel="stylesheet" href="/plugins/WysiwygMDEditor/Assets/symbols/emojis.css">';
 }
-if ($_GET['renderCodeHighlight'] == 1) {
+
+if ($this->getEasyMDERenderCodeHighlight() == 1) {
     // Highlight.js
-    print '<link rel="stylesheet" href="../../vendor/highlightjs/highlight.js/github-' . $_GET['renderTheme'] . '.min.css">';
+    print '<link rel="stylesheet" href="/plugins/WysiwygMDEditor/vendor/highlightjs/highlight.js/github-' . $this->getEasyMDERenderTheme() . '.min.css">';
 }
-if ($_GET['renderCodeHighlight'] == 2) {
+
+if ($this->getEasyMDERenderCodeHighlight() == 2) {
     // HighlightCodeSyntax plugin
-    print '<link rel="stylesheet" type="text/css" href="../../../../plugins/HighlightCodeSyntax/Assets/css/style.css">';
-    print '<link rel="stylesheet" type="text/css" href="../../../../plugins/HighlightCodeSyntax/Assets/css/prism.css">';
+    print '<link rel="stylesheet" type="text/css" href="/plugins/HighlightCodeSyntax/Assets/css/style.css">';
+    print '<link rel="stylesheet" type="text/css" href="/plugins/HighlightCodeSyntax/Assets/css/prism.css">';
 }
 
 ?>
+
 </head>
 
 <body>

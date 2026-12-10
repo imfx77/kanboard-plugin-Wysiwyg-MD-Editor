@@ -19,21 +19,31 @@ class WysiwygMDEditorController extends BaseController
 
     public function getEasyMDERenderTheme()
     {
-        print $this->configModel->get('WysiwygMDEditor_easymde_render_theme', 'dimmed');
+        return $this->configModel->get('WysiwygMDEditor_easymde_render_theme', 'dimmed');
     }
 
     public function getEasyMDERenderTransparentBackground()
     {
-        print $this->configModel->get('WysiwygMDEditor_easymde_render_transparent_background', 0);
+        return $this->configModel->get('WysiwygMDEditor_easymde_render_transparent_background', 0);
     }
 
     public function getEasyMDERenderCodeHighlight()
     {
-        print $this->configModel->get('WysiwygMDEditor_easymde_render_code_highlight', 1);
+        return $this->configModel->get('WysiwygMDEditor_easymde_render_code_highlight', 1);
     }
 
     public function getEasyMDEUseEmojiFont()
     {
-        print $this->configModel->get('WysiwygMDEditor_enable_emojifont', 0);
+        return $this->configModel->get('WysiwygMDEditor_enable_emojifont', 0);
+    }
+
+    public  function getEasyMDEEditor()
+    {
+        include __DIR__ . '/../Template/editor/easymde.php';
+    }
+
+    public  function getEasyMDERender()
+    {
+        include __DIR__ . '/../Template/render/easymde.php';
     }
 }

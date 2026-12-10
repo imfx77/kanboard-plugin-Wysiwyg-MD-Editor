@@ -3,12 +3,16 @@
 namespace Kanboard\Plugin\WysiwygMDEditor;
 
 use Kanboard\Core\Plugin\Base;
+use Kanboard\Core\Security\Role;
 use Kanboard\Core\Translator;
 
 class Plugin extends Base
 {
     public function initialize()
     {
+        // access map
+        $this->applicationAccessMap->add('WysiwygMDEditorConfigController', '*', Role::APP_ADMIN);
+
         $cspRules = $this->container['cspRules'];
 
         $enableEmojiPicker = ($this->configModel->get('WysiwygMDEditor_enable_emojipicker', '0') == '1');
@@ -60,6 +64,9 @@ class Plugin extends Base
             $this->hook->on('template:layout:js', array('template' => 'plugins/WysiwygMDEditor/vendor/Ionaru/easy-markdown-editor/easymde.min.js'));
             $this->hook->on('template:layout:js', array('template' => 'plugins/WysiwygMDEditor/Assets/easymde/editor.js'));
 
+            // ROUTES
+            $this->route->addRoute('wysiwygmdeditor/editor', 'WysiwygMDEditorController', 'getEasyMDEEditor', 'WysiwygMDEditor');
+
             // add a 'self' frame-src CSP for EasyMDE, ONLY if not already present
             if (!array_key_exists('frame-src', $cspRules)) {
                 $cspRules['frame-src'] = "'self'";
@@ -107,6 +114,9 @@ class Plugin extends Base
 
             //HELPER
             $this->helper->register('text', '\Kanboard\Plugin\WysiwygMDEditor\Helper\WysiwygMDEditorHelper');
+
+            // ROUTES
+            $this->route->addRoute('wysiwygmdeditor/render', 'WysiwygMDEditorController', 'getEasyMDERender', 'WysiwygMDEditor');
 
             // add a 'self' frame-src CSP for EasyMDE, ONLY if not already present
             if (!array_key_exists('frame-src', $cspRules)) {

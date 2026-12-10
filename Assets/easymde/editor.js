@@ -195,8 +195,6 @@ function WysiwygMDEditor_injectButtonWrapperEasyMDE() {
                         type: "POST",
                         url: _WysiwygMDEditor_BaseAppDir_.baseAppDir + '?controller=WysiwygMDEditorController&action=getEasyMDEDefaultTheme&plugin=WysiwygMDEditor',
                         success: function(response) {
-                            innerDoc.getElementById("theme-link").setAttribute('href', urlAssetsEasyMDE + 'theme.' + response + '.css');
-                            innerDoc.getElementById("highlight-link").setAttribute('href', urlVendorHLJS + 'github-' + response + '.min.css');
                             // Update toolbar buttons
                             switch (response) {
                                 case 'light':
@@ -212,22 +210,6 @@ function WysiwygMDEditor_injectButtonWrapperEasyMDE() {
                         },
                         error: function(xhr,textStatus,e) {
                             alert('getEasyMDEDefaultTheme');
-                            alert(e);
-                        }
-                    });
-
-                    // set emoji font
-                    $.ajax({
-                        cache: false,
-                        type: "POST",
-                        url: _WysiwygMDEditor_BaseAppDir_.baseAppDir + '?controller=WysiwygMDEditorController&action=getEasyMDEUseEmojiFont&plugin=WysiwygMDEditor',
-                        success: function(response) {
-                            if (response === '1') { // use the internal emoji font
-                                $(innerDoc.head).append(`<link rel="stylesheet" href="../../Assets/symbols/emojis.css">`);
-                            }
-                        },
-                        error: function(xhr,textStatus,e) {
-                            alert('getEasyMDEUseEmojiFont');
                             alert(e);
                         }
                     });
@@ -318,9 +300,7 @@ function WysiwygMDEditor_injectButtonWrapperEasyMDE() {
                 });
             });
 
-            $(".easymde-iframe").attr('src',
-                _WysiwygMDEditor_BaseAppDir_.baseAppDir + 'plugins/WysiwygMDEditor/Template/editor/easymde.php'
-            );
+            $(".easymde-iframe").attr('src', _WysiwygMDEditor_BaseAppDir_.baseAppDir + 'wysiwygmdeditor/editor');
 
             $( ".easymde-close-button" ).click(function() {
                 Close();

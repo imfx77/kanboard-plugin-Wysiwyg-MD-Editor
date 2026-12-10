@@ -15,10 +15,8 @@ function WysiwygMDEditor_injectRenderEasyMDE() {
         valueMarkdown = valueMarkdown.replaceAll('&lt;', '<');
         valueMarkdown = valueMarkdown.replaceAll('&gt;', '>');
 
-        const valueRenderTheme = markdownElement.attr("renderTheme");
         const valueRenderTransparentBackground = (markdownElement.attr("renderTransparentBackground") == "1");
         const valueRenderCodeHighlight = markdownElement.attr("renderCodeHighlight");
-        const valueUseEmojiFont = markdownElement.attr("useEmojiFont");
 
         containerElement.html('<iframe class="easymde-iframe-embedded" style="display: none"></iframe>');
 
@@ -110,13 +108,7 @@ function WysiwygMDEditor_injectRenderEasyMDE() {
         });
 
         $(".easymde-iframe-embedded", containerElement).show();
-        $(".easymde-iframe-embedded", containerElement).attr('src',
-            _WysiwygMDEditor_BaseAppDir_.baseAppDir + 'plugins/WysiwygMDEditor/Template/render/easymde.php'
-            + '?renderTheme=' + valueRenderTheme
-            + '&renderTransparentBackground=' + valueRenderTransparentBackground
-            + '&renderCodeHighlight=' + valueRenderCodeHighlight
-            + '&useEmojiFont=' + valueUseEmojiFont
-        );
+        $(".easymde-iframe-embedded", containerElement).attr('src', _WysiwygMDEditor_BaseAppDir_.baseAppDir + 'wysiwygmdeditor/render');
 
     });
 }
