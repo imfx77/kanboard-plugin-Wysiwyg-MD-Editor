@@ -221,7 +221,7 @@ This section allows you to enable and parametrize custom rendering of markdown f
   - May conflict with or override the functionality of the `MarkdownPlus` plugin when the rendering option is turned on.  
 - **Core Files & Templates**
   - `0` Template override
-  - _No database changes_
+  - _No database changes_ + `8` entries into KB settings
 
 </details>
 <details>

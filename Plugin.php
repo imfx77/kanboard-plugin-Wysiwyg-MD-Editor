@@ -167,7 +167,7 @@ class Plugin extends Base
 
     public function getPluginVersion()
     {
-        return '0.9.8';
+        return '0.9.9';
     }
 
     public function getCompatibleVersion()

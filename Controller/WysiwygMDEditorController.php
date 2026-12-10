@@ -37,12 +37,12 @@ class WysiwygMDEditorController extends BaseController
         return $this->configModel->get('WysiwygMDEditor_enable_emojifont', 0);
     }
 
-    public  function getEasyMDEEditor()
+    public function getEasyMDEEditor()
     {
         include __DIR__ . '/../Template/editor/easymde.php';
     }
 
-    public  function getEasyMDERender()
+    public function getEasyMDERender()
     {
         include __DIR__ . '/../Template/render/easymde.php';
     }
