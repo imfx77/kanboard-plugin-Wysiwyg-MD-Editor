@@ -46,7 +46,7 @@ class WysiwygMDEditorConfigController extends \Kanboard\Controller\ConfigControl
             $values['WysiwygMDEditor_enable_stackedit'] = 0;
         }
         if (!isset($values['WysiwygMDEditor_enable_stackedit_plus'])) {
-            $values['WysiwygMDEditor_enable_stackedit'] = 0;
+            $values['WysiwygMDEditor_enable_stackedit_plus'] = 0;
         }
 
         if (!isset($values['WysiwygMDEditor_enable_easymde_rendering'])) {
@@ -87,30 +87,5 @@ class WysiwygMDEditorConfigController extends \Kanboard\Controller\ConfigControl
         }
 
         $this->response->redirect($this->helper->url->to('WysiwygMDEditorConfigController', 'show', array('plugin' => 'WysiwygMDEditor')));
-    }
-
-    public function getEasyMDEDefaultTheme()
-    {
-        print $this->configModel->get('WysiwygMDEditor_easymde_default_theme', 'dimmed');
-    }
-
-    public function getEasyMDERenderTheme()
-    {
-        print $this->configModel->get('WysiwygMDEditor_easymde_render_theme', 'dimmed');
-    }
-
-    public function getEasyMDERenderTransparentBackground()
-    {
-        print $this->configModel->get('WysiwygMDEditor_easymde_render_transparent_background', 0);
-    }
-
-    public function getEasyMDERenderCodeHighlight()
-    {
-        print $this->configModel->get('WysiwygMDEditor_easymde_render_code_highlight', 1);
-    }
-
-    public function getEasyMDEUseEmojiFont()
-    {
-        print $this->configModel->get('WysiwygMDEditor_enable_emojifont', 0);
     }
 }

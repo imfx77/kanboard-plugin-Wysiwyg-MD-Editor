@@ -193,7 +193,7 @@ function WysiwygMDEditor_injectButtonWrapperEasyMDE() {
                     $.ajax({
                         cache: false,
                         type: "POST",
-                        url: _WysiwygMDEditor_BaseAppDir_.baseAppDir + '?controller=WysiwygMDEditorConfigController&action=getEasyMDEDefaultTheme&plugin=WysiwygMDEditor',
+                        url: _WysiwygMDEditor_BaseAppDir_.baseAppDir + '?controller=WysiwygMDEditorController&action=getEasyMDEDefaultTheme&plugin=WysiwygMDEditor',
                         success: function(response) {
                             innerDoc.getElementById("theme-link").setAttribute('href', urlAssetsEasyMDE + 'theme.' + response + '.css');
                             innerDoc.getElementById("highlight-link").setAttribute('href', urlVendorHLJS + 'github-' + response + '.min.css');
@@ -220,7 +220,7 @@ function WysiwygMDEditor_injectButtonWrapperEasyMDE() {
                     $.ajax({
                         cache: false,
                         type: "POST",
-                        url: _WysiwygMDEditor_BaseAppDir_.baseAppDir + '?controller=WysiwygMDEditorConfigController&action=getEasyMDEUseEmojiFont&plugin=WysiwygMDEditor',
+                        url: _WysiwygMDEditor_BaseAppDir_.baseAppDir + '?controller=WysiwygMDEditorController&action=getEasyMDEUseEmojiFont&plugin=WysiwygMDEditor',
                         success: function(response) {
                             if (response === '1') { // use the internal emoji font
                                 $(innerDoc.head).append(`<link rel="stylesheet" href="../../Assets/symbols/emojis.css">`);
