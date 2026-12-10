@@ -4,7 +4,7 @@
 
 _(most recent changes are listed on top):_
 * set a properly restricted access to editing the WysiwygMDEditor settings for users with ADMIN privileges only
-* split getting of the WysiwygMDEditor settings in a separate controller with no access restriction 
+* split getting of the WysiwygMDEditor settings in a separate controller with no access restriction
 * due to newer and tightened security restrictions within the `nginx.conf` of the KB docker image after **v1.2.54**, it was necessary to reimplement the way that the EasyMDE embedded editor and renderer are served to the client (through an explicit controller request)
 * cleanup and simplification of all customization parameters for EasyMDE embedded editor and renderer
 
