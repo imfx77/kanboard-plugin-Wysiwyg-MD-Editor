@@ -15,3 +15,5 @@ updates:
     # Add assignees
     assignees:
       - "imfx77"
+    # Disable all pull requests
+    open-pull-requests-limit: 0
